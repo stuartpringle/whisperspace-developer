@@ -45,6 +45,18 @@ Attributes (v1):
 
 Skills (v1):
 - Map of `skillId -> rank`
+  - Skill IDs come from `https://rules-api.whisperspace.com/latest/skills.json`
 
 Identity (v1):
 - `name`, `background`, `motivation`
+
+Gear data sources:
+- Weapons: `https://rules-api.whisperspace.com/latest/weapons.json`
+- Armour: `https://rules-api.whisperspace.com/latest/armour.json`
+- Items: `https://rules-api.whisperspace.com/latest/items.json`
+- Cyberware: `https://rules-api.whisperspace.com/latest/cyberware.json`
+- Narcotics: `https://rules-api.whisperspace.com/latest/narcotics.json`
+- Hacking gear: `https://rules-api.whisperspace.com/latest/hacking_gear.json`
+
+Inventory item types:
+- `item`, `cyberware`, `narcotics`, `hacker_gear`
