@@ -42,3 +42,9 @@ Usage:
 
 Attributes (v1):
 - `phys`, `ref`, `soc`, `ment`
+
+Skills (v1):
+- Map of `skillId -> rank`
+
+Identity (v1):
+- `name`, `background`, `motivation`
