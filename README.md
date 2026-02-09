@@ -29,3 +29,16 @@ Deploy by building from this project directory and serving `dist/` directly.
 ## Notes
 - Host: `developer.whisperspace.com`
 - Add links to GitHub repos and live API endpoints.
+
+## Canonical Character Schema
+Source of truth:
+- `whisperspace-sdk` `CharacterRecordV1`
+- JSON schema file: `/hdd/sites/stuartpringle/whisperspace-sdk/schema/character-record.v1.json`
+- Schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
+
+Usage:
+- All clients should validate locally with `validateCharacterRecordV1`.
+- All servers should validate against the canonical JSON schema file.
+
+Attributes (v1):
+- `phys`, `ref`, `soc`, `ment`
