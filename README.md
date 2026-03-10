@@ -1,62 +1,44 @@
-# Whisperspace Developer Docs (developer.whisperspace.com)
+# Whisperspace Developer Docs
 
-## Purpose
-Developer-facing documentation for APIs, SDK usage, and extension integration.
+Developer documentation workspace for `https://developer.whisperspace.com`.
 
-## Recommended Stack
-- **VitePress** (Markdown-first, fast, static)
-- Build output: `dist/`
-- Serve static files via Apache
+## Current State
 
-## Why This Stack
-- Low maintenance, Markdown-native, excellent search.
-- Easy to version and publish API docs.
+This repo is currently a static placeholder, not a full docs toolchain. The published artifact is [dist/index.html](/hdd/sites/whisperspace/developer/dist/index.html), which is maintained directly for now.
 
-## Build/Deploy (proposed)
-```bash
-npm install
-npm run docs:build
-```
-Deploy by building from this project directory and serving `dist/` directly.
+There is no `package.json` or generated docs pipeline in this repo yet. Until a real docs stack is introduced, changes here are documentation/content edits plus direct placeholder-page updates in `dist/`.
 
-## Content Structure (suggested)
-- `getting-started/`
-- `api/`
-- `sdk/`
-- `obr/`
-- `examples/`
+## Canonical Sources
 
-## Notes
-- Host: `developer.whisperspace.com`
-- Add links to GitHub repos and live API endpoints.
+- Workspace root: `/hdd/sites/whisperspace`
+- Ecosystem policy: `/hdd/sites/whisperspace/AGENTS.md`
+- Ecosystem overview: `/hdd/sites/whisperspace/PROJECT-OVERVIEW.md`
+- Security baseline: `/hdd/sites/whisperspace/PROJECT-SECURITY.md`
+- Rules/character APIs: `/hdd/sites/whisperspace/rules-api`
+- Shared SDK and schema: `/hdd/sites/whisperspace/sdk`
 
-## Canonical Character Schema
-Source of truth:
-- `whisperspace-sdk` `CharacterRecordV1`
-- JSON schema file: `/hdd/sites/stuartpringle/whisperspace-sdk/schema/character-record.v1.json`
-- Schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
+## Key Integration References
 
-Usage:
-- All clients should validate locally with `validateCharacterRecordV1`.
-- All servers should validate against the canonical JSON schema file.
+- Developer docs host: `https://developer.whisperspace.com`
+- Character schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
+- Rules metadata: `https://rules-api.whisperspace.com/rules-api/latest/meta.json`
+- Calc schema index: `https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json`
+- Canonical schema file: `/hdd/sites/whisperspace/sdk/schema/character-record.v1.json`
 
-Attributes (v1):
-- `phys`, `ref`, `soc`, `ment`
+## Current Contract Notes
 
-Skills (v1):
-- Map of `skillId -> rank`
-  - Skill IDs come from `https://rules-api.whisperspace.com/latest/skills.json`
+- Character record source of truth is `CharacterRecordV1` in the shared SDK/schema package.
+- Core character attributes in schema v1 are `phys`, `ref`, `soc`, and `ment`.
+- Character API auth is cookie/CSRF based for browser clients.
+- The root workspace command surface now lives at `/hdd/sites/whisperspace`, not inside `rules-api`.
 
-Identity (v1):
-- `name`, `background`, `motivation`
+## Update Discipline
 
-Gear data sources:
-- Weapons: `https://rules-api.whisperspace.com/latest/weapons.json`
-- Armour: `https://rules-api.whisperspace.com/latest/armour.json`
-- Items: `https://rules-api.whisperspace.com/latest/items.json`
-- Cyberware: `https://rules-api.whisperspace.com/latest/cyberware.json`
-- Narcotics: `https://rules-api.whisperspace.com/latest/narcotics.json`
-- Hacking gear: `https://rules-api.whisperspace.com/latest/hacking_gear.json`
+When this repo is refreshed, keep it focused on:
+- public entrypoints and environment expectations
+- API endpoints and shared contract references
+- auth expectations for browser and OBR clients
+- release/build/deploy steps that match the real workspace
+- known integration pitfalls and migration notes
 
-Inventory item types:
-- `item`, `cyberware`, `narcotics`, `hacker_gear`
+If a real docs stack is added later, document the actual build command here and keep `dist/` current after changes.

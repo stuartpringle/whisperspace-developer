@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Whisperspace Developer Docs</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f5f0e8;
+        --panel: #fffdf8;
+        --ink: #1d1d1b;
+        --muted: #5a5a55;
+        --accent: #1f5f5b;
+        --line: #d8cfbf;
+      }
+      body {
+        margin: 0;
+        font-family: Georgia, "Times New Roman", serif;
+        background: radial-gradient(circle at top, #fff6dd, var(--bg));
+        color: var(--ink);
+      }
+      main {
+        max-width: 720px;
+        margin: 10vh auto;
+        padding: 32px;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 40px rgba(35, 29, 17, 0.08);
+      }
+      h1 { margin-top: 0; font-size: 2.2rem; }
+      p { line-height: 1.6; }
+      ul { line-height: 1.8; }
+      a { color: var(--accent); }
+      .muted { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Whisperspace Developer Docs</h1>
+      <p class="muted">Developer-facing documentation workspace for APIs, SDK usage, and extension integration.</p>
+      <p>This site is currently a maintained placeholder. The repo does not yet have a full docs toolchain, so this static page in <code>dist/</code> is the published artifact for now.</p>
+      <ul>
+        <li><a href="https://rules-api.whisperspace.com/character-api/schema.json">Character schema</a></li>
+        <li><a href="https://rules-api.whisperspace.com/rules-api/latest/meta.json">Rules API metadata</a></li>
+        <li><a href="https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json">Calc schema index</a></li>
+        <li><a href="https://builder.whisperspace.com/">Character Builder</a></li>
+      </ul>
+      <p>Next step for this repo is to replace this placeholder with real developer documentation that matches the root workspace and shared SDK/platform-client flow.</p>
+    </main>
+  </body>
+</html>
