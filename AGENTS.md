@@ -34,11 +34,11 @@ Mandatory controls for this repo (do not skip):
    - Fallback: `/hdd/sites/whisperspace/codex-shared/audit-autoresolve.sh`
 9. Resolve critical/high audit findings before merge.
 10. Keep ecosystem guardrails synchronized after helper/policy updates:
-   - Preferred: `npm run codex:ecosystem:sync` (from rules-api control repo).
+   - Preferred: `npm run codex:ecosystem:sync` (from the workspace root).
    - Fallback: `/hdd/sites/whisperspace/codex-shared/sync-codex-ecosystem.sh`
 11. Keep this repo README integration-focused and update `/hdd/sites/whisperspace/PROJECT-OVERVIEW.md` whenever contracts/auth/release workflow/shared behavior changes.
 12. Treat scheduled Claude ecosystem audit cron as set-once + verify:
-   - Preferred check: `npm run claude:audit:cron:check` (from rules-api control repo).
+   - Preferred check: `npm run claude:audit:cron:check` (from the workspace root).
    - Preferred install/update only when missing or drifted: `npm run claude:audit:cron:install -- 7`.
    - Fallback check: `/hdd/sites/whisperspace/codex-shared/check-claude-audit-cron.sh`
    - Fallback install/update: `/hdd/sites/whisperspace/codex-shared/install-claude-audit-cron.sh 7`

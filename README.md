@@ -2,11 +2,11 @@
 
 Developer documentation workspace for `https://developer.whisperspace.com`.
 
-## Current State
+## Purpose
 
-This repo is currently a static placeholder, not a full docs toolchain. The published artifact is [dist/index.html](/hdd/sites/whisperspace/developer/dist/index.html), which is maintained directly for now.
+This repo now serves as the lightweight integration-reference surface for the Whisperspace ecosystem.
 
-There is no `package.json` or generated docs pipeline in this repo yet. Until a real docs stack is introduced, changes here are documentation/content edits plus direct placeholder-page updates in `dist/`.
+It is not a full docs toolchain yet. The published artifact is still [dist/index.html](/hdd/sites/whisperspace/developer/dist/index.html), maintained directly, but the content should now reflect the real workspace contracts and workflow rather than placeholder text.
 
 ## Canonical Sources
 
@@ -17,28 +17,60 @@ There is no `package.json` or generated docs pipeline in this repo yet. Until a 
 - Rules/character APIs: `/hdd/sites/whisperspace/rules-api`
 - Shared SDK and schema: `/hdd/sites/whisperspace/sdk`
 
-## Key Integration References
+## Public Entrypoints
 
 - Developer docs host: `https://developer.whisperspace.com`
-- Character schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
-- Rules metadata: `https://rules-api.whisperspace.com/rules-api/latest/meta.json`
+- Rules API metadata: `https://rules-api.whisperspace.com/rules-api/latest/meta.json`
+- Rules bundle: `https://rules-api.whisperspace.com/rules-api/latest/rules.json`
 - Calc schema index: `https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json`
-- Canonical schema file: `/hdd/sites/whisperspace/sdk/schema/character-record.v1.json`
+- Character schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
+- Builder app: `https://builder.whisperspace.com`
+- Player OBR extension manifest: `https://obr.whisperspace.com/manifest.json`
+- GM OBR extension manifest: `https://gm.whisperspace.com/manifest.json`
 
-## Current Contract Notes
+## Shared Contract Notes
 
-- Character record source of truth is `CharacterRecordV1` in the shared SDK/schema package.
-- Core character attributes in schema v1 are `phys`, `ref`, `soc`, and `ment`.
-- Character API auth is cookie/CSRF based for browser clients.
-- The root workspace command surface now lives at `/hdd/sites/whisperspace`, not inside `rules-api`.
+- Character record source of truth is `CharacterRecordV1` in `/hdd/sites/whisperspace/sdk/schema/character-record.v1.json`.
+- Browser auth for `character-api` is cookie + CSRF based.
+- Shared client transport lives in `@whisperspace/sdk/platform-client`.
+- Rules/calc/character consumers should prefer the shared SDK client over repo-local transport helpers.
+- The workspace command surface lives at `/hdd/sites/whisperspace`, not inside `rules-api`.
+
+## Root Workflow
+
+Run these from `/hdd/sites/whisperspace`:
+
+```bash
+npm run codex:audit:status
+npm run compat:check
+npm run sdk:readiness
+npm run platform:readiness
+npm run observability:check
+npm run ecosystem:release
+```
+
+## Consumer Map
+
+- `character-builder`
+  - canonical authoring UI
+  - consumes shared platform client for auth, character CRUD, admin flows, rules assets, and calc calls
+- `docs`
+  - public rules reader
+  - consumes rules metadata and rules JSON through the shared platform client with local cache orchestration
+- `obr/sheet`
+  - player-facing Owlbear runtime
+  - consumes shared platform client plus OBR-specific runtime metadata flows
+- `obr/gm`
+  - GM Owlbear runtime
+  - consumes shared platform client for canonical ownership and OBR-instance workflows
 
 ## Update Discipline
 
-When this repo is refreshed, keep it focused on:
+Keep this repo focused on:
 - public entrypoints and environment expectations
-- API endpoints and shared contract references
-- auth expectations for browser and OBR clients
-- release/build/deploy steps that match the real workspace
-- known integration pitfalls and migration notes
+- shared contract references and auth expectations
+- root workflow and release/audit commands
+- repo-role summaries for active consumers
+- integration pitfalls that are useful to engineers across repos
 
-If a real docs stack is added later, document the actual build command here and keep `dist/` current after changes.
+If a real docs stack is added later, document the actual build command here and keep the published artifact current with it.

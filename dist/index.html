@@ -7,46 +7,162 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #f5f0e8;
-        --panel: #fffdf8;
-        --ink: #1d1d1b;
-        --muted: #5a5a55;
-        --accent: #1f5f5b;
-        --line: #d8cfbf;
+        --bg: #efe6d4;
+        --panel: #fffaf1;
+        --ink: #1a1712;
+        --muted: #655b4f;
+        --line: #d9ccb5;
+        --accent: #8d4b22;
+        --accent-2: #245b78;
       }
+      * { box-sizing: border-box; }
       body {
         margin: 0;
         font-family: Georgia, "Times New Roman", serif;
-        background: radial-gradient(circle at top, #fff6dd, var(--bg));
         color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(141, 75, 34, 0.16), transparent 28%),
+          radial-gradient(circle at top right, rgba(36, 91, 120, 0.14), transparent 30%),
+          linear-gradient(180deg, #f8f1e4 0%, var(--bg) 100%);
       }
       main {
-        max-width: 720px;
-        margin: 10vh auto;
+        max-width: 980px;
+        margin: 6vh auto;
         padding: 32px;
-        background: var(--panel);
-        border: 1px solid var(--line);
-        box-shadow: 0 18px 40px rgba(35, 29, 17, 0.08);
       }
-      h1 { margin-top: 0; font-size: 2.2rem; }
-      p { line-height: 1.6; }
-      ul { line-height: 1.8; }
-      a { color: var(--accent); }
+      .hero,
+      .panel {
+        background: rgba(255, 250, 241, 0.94);
+        border: 1px solid var(--line);
+        box-shadow: 0 18px 42px rgba(46, 31, 15, 0.08);
+      }
+      .hero {
+        padding: 32px;
+        margin-bottom: 20px;
+      }
+      .eyebrow {
+        display: inline-block;
+        margin-bottom: 12px;
+        padding: 4px 10px;
+        border: 1px solid var(--line);
+        color: var(--accent-2);
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      h1 {
+        margin: 0 0 12px;
+        font-size: clamp(2.2rem, 4vw, 3.4rem);
+        line-height: 1.05;
+      }
+      p {
+        line-height: 1.65;
+        margin: 0 0 14px;
+      }
       .muted { color: var(--muted); }
+      .grid {
+        display: grid;
+        gap: 20px;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      }
+      .panel {
+        padding: 22px;
+      }
+      h2 {
+        margin: 0 0 12px;
+        font-size: 1.15rem;
+      }
+      ul {
+        margin: 0;
+        padding-left: 18px;
+        line-height: 1.7;
+      }
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+      }
+      code {
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 0.92em;
+      }
+      .callout {
+        margin-top: 20px;
+        padding: 18px 20px;
+        border-left: 4px solid var(--accent-2);
+        background: rgba(36, 91, 120, 0.06);
+      }
+      @media (max-width: 720px) {
+        main { padding: 18px; margin: 3vh auto; }
+        .hero, .panel { padding: 20px; }
+      }
     </style>
   </head>
   <body>
     <main>
-      <h1>Whisperspace Developer Docs</h1>
-      <p class="muted">Developer-facing documentation workspace for APIs, SDK usage, and extension integration.</p>
-      <p>This site is currently a maintained placeholder. The repo does not yet have a full docs toolchain, so this static page in <code>dist/</code> is the published artifact for now.</p>
-      <ul>
-        <li><a href="https://rules-api.whisperspace.com/character-api/schema.json">Character schema</a></li>
-        <li><a href="https://rules-api.whisperspace.com/rules-api/latest/meta.json">Rules API metadata</a></li>
-        <li><a href="https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json">Calc schema index</a></li>
-        <li><a href="https://builder.whisperspace.com/">Character Builder</a></li>
-      </ul>
-      <p>Next step for this repo is to replace this placeholder with real developer documentation that matches the root workspace and shared SDK/platform-client flow.</p>
+      <section class="hero">
+        <div class="eyebrow">Whisperspace Developer Docs</div>
+        <h1>Integration references for the live workspace</h1>
+        <p class="muted">
+          This site is the lightweight developer-facing reference for the Whisperspace ecosystem:
+          API entrypoints, shared SDK contracts, auth expectations, and the root workflow that now
+          lives in <code>/hdd/sites/whisperspace</code>.
+        </p>
+        <p>
+          It is still a static published page, not a full docs stack, but the content here should
+          reflect real current contracts rather than placeholder text.
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Core Endpoints</h2>
+          <ul>
+            <li><a href="https://rules-api.whisperspace.com/rules-api/latest/meta.json">Rules metadata</a></li>
+            <li><a href="https://rules-api.whisperspace.com/rules-api/latest/rules.json">Rules bundle</a></li>
+            <li><a href="https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json">Calc schema index</a></li>
+            <li><a href="https://rules-api.whisperspace.com/character-api/schema.json">Character schema</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>Active Clients</h2>
+          <ul>
+            <li><a href="https://builder.whisperspace.com/">Character Builder</a></li>
+            <li><a href="https://docs.whisperspace.com/">Rules Docs</a></li>
+            <li><a href="https://obr.whisperspace.com/manifest.json">OBR Sheet Manifest</a></li>
+            <li><a href="https://gm.whisperspace.com/manifest.json">OBR GM Manifest</a></li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>Contract Boundary</h2>
+          <ul>
+            <li><code>CharacterRecordV1</code> is canonical in <code>sdk/schema/character-record.v1.json</code></li>
+            <li>Shared transport belongs in <code>@whisperspace/sdk/platform-client</code></li>
+            <li>Browser character auth is cookie + CSRF based</li>
+            <li>Consumers should prefer shared client flows over repo-local fetch helpers</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <h2>Root Workflow</h2>
+          <ul>
+            <li><code>npm run codex:audit:status</code></li>
+            <li><code>npm run compat:check</code></li>
+            <li><code>npm run sdk:readiness</code></li>
+            <li><code>npm run platform:readiness</code></li>
+            <li><code>npm run observability:check</code></li>
+            <li><code>npm run ecosystem:release</code></li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="callout">
+        Source of truth for ecosystem status and workflow lives in
+        <code>/hdd/sites/whisperspace/PROJECT-OVERVIEW.md</code>,
+        <code>/hdd/sites/whisperspace/PROJECT-SECURITY.md</code>, and the repo READMEs under the
+        same workspace root.
+      </section>
     </main>
   </body>
 </html>
