@@ -25,8 +25,7 @@ It is not a full docs toolchain yet. The published artifact is still [dist/index
 - Calc schema index: `https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json`
 - Character schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
 - Builder app: `https://builder.whisperspace.com`
-- Player OBR extension manifest: `https://obr.whisperspace.com/manifest.json`
-- GM OBR extension manifest: `https://gm.whisperspace.com/manifest.json`
+- OBR extension manifest (sheets, GM tools and rules in one extension): `https://obr.whisperspace.com/manifest.json` (the old GM manifest at gm.whisperspace.com only serves a "moved" notice)
 
 ## Shared Contract Notes
 

@@ -129,8 +129,7 @@
           <ul>
             <li><a href="https://builder.whisperspace.com/">Character Builder</a></li>
             <li><a href="https://docs.whisperspace.com/">Rules Docs</a></li>
-            <li><a href="https://obr.whisperspace.com/manifest.json">OBR Sheet Manifest</a></li>
-            <li><a href="https://gm.whisperspace.com/manifest.json">OBR GM Manifest</a></li>
+            <li><a href="https://obr.whisperspace.com/manifest.json">Owlbear Rodeo extension manifest</a> (sheets, GM tools and rules in one extension)</li>
           </ul>
         </article>
 
@@ -139,7 +138,7 @@
           <ul>
             <li><code>CharacterRecordV1</code> is canonical in <code>sdk/schema/character-record.v1.json</code></li>
             <li>Shared transport belongs in <code>@whisperspace/sdk/platform-client</code></li>
-            <li>Browser character auth is cookie + CSRF based</li>
+            <li>Browser character auth is cookie + CSRF based; where the cookie can't reach (third-party iframes such as Owlbear Rodeo's), the session link (<code>/auth/link/*</code>) gives a session sent as the <code>X-WS-Session</code> header (platform client option <code>sessionToken</code>)</li>
             <li>Consumers should prefer shared client flows over repo-local fetch helpers</li>
           </ul>
         </article>
