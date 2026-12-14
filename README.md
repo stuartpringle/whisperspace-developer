@@ -72,4 +72,8 @@ Keep this repo focused on:
 - repo-role summaries for active consumers
 - integration pitfalls that are useful to engineers across repos
 
+## The public page
+
+`dist/index.html` (the live docroot: edit a copy, back up `dist/`, then copy it in) is written for outside developers: public rules data, calc endpoints, schemas, integration tokens and the Owlbear manifest. Keep internal paths, repo names, workspace commands and admin-only features off it. It uses the shared Whisperspace header and theme (shared-ui, `?v=` = shared-ui's version) with the account button; "Developers" in the sites row is a `preview` menu item, shown only here. The internal reference that used to be on it lives in this README.
+
 If a real docs stack is added later, document the actual build command here and keep the published artifact current with it.
