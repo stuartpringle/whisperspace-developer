@@ -4,164 +4,318 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Whisperspace Developer Docs</title>
+    <script>document.documentElement.classList.add("ws-js")</script>
+    <link rel="preload" href="https://whisperspace.com/shared/v1/fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="https://whisperspace.com/shared/v1/ws-theme.css?v=1.5.1">
+    <script src="https://whisperspace.com/shared/v1/ws.js?v=1.5.1" defer></script>
+    <link rel="icon" href="https://rules.whisperspace.com/favicon.ico" sizes="any">
     <style>
-      :root {
-        color-scheme: light;
-        --bg: #efe6d4;
-        --panel: #fffaf1;
-        --ink: #1a1712;
-        --muted: #655b4f;
-        --line: #d9ccb5;
-        --accent: #8d4b22;
-        --accent-2: #245b78;
+      /* The shared Whisperspace look (shared-ui: header, theme, appear-on-scroll); this page adds
+         only its layout. */
+      html {
+        scroll-padding-top: calc(var(--ws-header-h, 118px) + 16px);
       }
-      * { box-sizing: border-box; }
+      @media (prefers-reduced-motion: no-preference) {
+        html { scroll-behavior: smooth; }
+      }
       body {
         margin: 0;
-        font-family: Georgia, "Times New Roman", serif;
-        color: var(--ink);
+        min-height: 100vh;
         background:
-          radial-gradient(circle at top left, rgba(141, 75, 34, 0.16), transparent 28%),
-          radial-gradient(circle at top right, rgba(36, 91, 120, 0.14), transparent 30%),
-          linear-gradient(180deg, #f8f1e4 0%, var(--bg) 100%);
+          linear-gradient(rgba(5, 10, 26, 0.55), rgba(5, 10, 26, 0.8)),
+          image-set(
+            url("https://whisperspace.com/assets/backgrounds/blue-stars-background.avif") type("image/avif"),
+            url("https://whisperspace.com/assets/backgrounds/blue-stars-background.webp") type("image/webp")
+          ) center top / cover fixed,
+          var(--ws-bg, #050a1a);
       }
       main {
-        max-width: 980px;
-        margin: 6vh auto;
-        padding: 32px;
-      }
-      .hero,
-      .panel {
-        background: rgba(255, 250, 241, 0.94);
-        border: 1px solid var(--line);
-        box-shadow: 0 18px 42px rgba(46, 31, 15, 0.08);
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 56px 24px 72px;
       }
       .hero {
-        padding: 32px;
-        margin-bottom: 20px;
+        margin-bottom: 40px;
       }
-      .eyebrow {
-        display: inline-block;
-        margin-bottom: 12px;
-        padding: 4px 10px;
-        border: 1px solid var(--line);
-        color: var(--accent-2);
-        font-size: 0.78rem;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-      }
-      h1 {
-        margin: 0 0 12px;
-        font-size: clamp(2.2rem, 4vw, 3.4rem);
+      .hero h1 {
+        margin: 10px 0 18px;
+        font-size: clamp(2.4rem, 6vw, 4rem);
         line-height: 1.05;
+      }
+      .hero p {
+        max-width: 760px;
+        color: var(--ws-soft, #cbd5e1);
       }
       p {
         line-height: 1.65;
         margin: 0 0 14px;
       }
-      .muted { color: var(--muted); }
-      .grid {
+      .stack {
         display: grid;
-        gap: 20px;
-        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
       }
-      .panel {
-        padding: 22px;
+      /* Grid items would otherwise grow to their widest code line; code blocks scroll instead. */
+      .stack > * {
+        min-width: 0;
+      }
+      .ws-panel p,
+      .ws-panel li {
+        color: var(--ws-soft, #cbd5e1);
+      }
+      h3 {
+        margin: 22px 0 10px;
+        font-size: 1.2rem;
+      }
+      pre {
+        margin: 14px 0 18px;
+        padding: 16px 18px;
+        border-radius: 10px;
+        border: 1px solid var(--ws-line, #1e293b);
+        background: rgba(5, 10, 26, 0.75);
+        overflow-x: auto;
+        line-height: 1.55;
+      }
+      pre code {
+        padding: 0;
+        background: none;
+        font-size: 0.86rem;
+        overflow-wrap: normal;
+      }
+      .endpoints {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 10px 0 16px;
+        font-size: 0.95rem;
+      }
+      .endpoints th,
+      .endpoints td {
+        text-align: left;
+        vertical-align: top;
+        padding: 9px 12px 9px 0;
+        border-bottom: 1px solid var(--ws-line, #1e293b);
+      }
+      .endpoints th {
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ws-label, #93c5fd);
+        font-weight: 600;
+      }
+      .endpoints td:first-child {
+        white-space: nowrap;
+      }
+      @media (max-width: 640px) {
+        .endpoints td:first-child { white-space: normal; }
+      }
+      .ws-panel {
+        padding: 28px 30px;
       }
       h2 {
-        margin: 0 0 12px;
-        font-size: 1.15rem;
+        margin: 0 0 14px;
+        font-size: 1.7rem;
+        line-height: 1.15;
       }
       ul {
-        margin: 0;
+        margin: 0 0 14px;
         padding-left: 18px;
-        line-height: 1.7;
+        line-height: 1.75;
+      }
+      li + li {
+        margin-top: 4px;
       }
       a {
-        color: var(--accent);
+        color: var(--ws-label, #93c5fd);
         text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+      a:hover {
+        color: var(--ws-strong, #fff);
       }
       code {
-        font-family: "SFMono-Regular", Consolas, monospace;
-        font-size: 0.92em;
+        font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+        font-size: 0.9em;
+        padding: 1px 6px;
+        border-radius: 6px;
+        background: rgba(148, 163, 184, 0.12);
+        color: var(--ws-strong, #fff);
+        overflow-wrap: anywhere;
       }
       .callout {
-        margin-top: 20px;
-        padding: 18px 20px;
-        border-left: 4px solid var(--accent-2);
-        background: rgba(36, 91, 120, 0.06);
+        margin-top: 24px;
+        padding: 20px 24px;
+        border-left: 3px solid var(--ws-accent-hover, #3b82f6);
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--ws-soft, #cbd5e1);
+        line-height: 1.65;
       }
       @media (max-width: 720px) {
-        main { padding: 18px; margin: 3vh auto; }
-        .hero, .panel { padding: 20px; }
+        main { padding: 36px 16px 56px; }
+        .ws-panel { padding: 22px; }
       }
     </style>
   </head>
-  <body>
+  <body class="ws-page">
+    <ws-header sticky account>
+      <nav slot="local" aria-label="Developer docs" data-section-nav>
+        <a href="#rules-data">Rules data</a>
+        <a href="#calc">Calculations</a>
+        <a href="#schemas">Schemas</a>
+        <a href="#integrations">Integrations</a>
+        <a href="#owlbear">Owlbear Rodeo</a>
+      </nav>
+    </ws-header>
+
     <main>
-      <section class="hero">
-        <div class="eyebrow">Whisperspace Developer Docs</div>
-        <h1>Integration references for the live workspace</h1>
-        <p class="muted">
-          This site is the lightweight developer-facing reference for the Whisperspace ecosystem:
-          API entrypoints, shared SDK contracts, auth expectations, and the root workflow that now
-          lives in <code>/hdd/sites/whisperspace</code>.
-        </p>
+      <section class="hero" data-aos="fade-up">
+        <span class="ws-label">Whisperspace for developers</span>
+        <h1>Build with the Whisperspace rules</h1>
         <p>
-          It is still a static published page, not a full docs stack, but the content here should
-          reflect real current contracts rather than placeholder text.
+          The rules behind Whisperspace are published as open JSON, with calculation endpoints for
+          the game's maths and schemas for its character and NPC records. Tools, bots and virtual
+          tabletops can read them directly; apps that act for a player use a token the player
+          creates and can revoke.
         </p>
       </section>
 
-      <section class="grid">
-        <article class="panel">
-          <h2>Core Endpoints</h2>
-          <ul>
-            <li><a href="https://rules-api.whisperspace.com/rules-api/latest/meta.json">Rules metadata</a></li>
-            <li><a href="https://rules-api.whisperspace.com/rules-api/latest/rules.json">Rules bundle</a></li>
-            <li><a href="https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json">Calc schema index</a></li>
-            <li><a href="https://rules-api.whisperspace.com/character-api/schema.json">Character schema</a></li>
-          </ul>
-        </article>
+      <div class="stack">
+        <section class="ws-panel ws-panel--glass" id="rules-data" data-aos="fade-up">
+          <h2>Rules data</h2>
+          <p>
+            The current rules as JSON: no key needed, and any website may fetch them. Everything
+            lives under <code>https://rules-api.whisperspace.com/rules-api/latest/</code>.
+          </p>
+          <table class="endpoints">
+            <thead><tr><th>File</th><th>What it holds</th></tr></thead>
+            <tbody>
+              <tr><td><a href="https://rules-api.whisperspace.com/rules-api/latest/meta.json"><code>meta.json</code></a></td><td>The rules version, when it was published, and every file's size and SHA-256. Check it first and re-download only what changed.</td></tr>
+              <tr><td><a href="https://rules-api.whisperspace.com/rules-api/latest/rules.json"><code>rules.json</code></a></td><td>The whole rulebook, chapter by chapter (about 850 KB).</td></tr>
+              <tr><td><code>skills.json</code>, <code>skill_tooltips.json</code></td><td>Skills and the attribute each sits under; short descriptions of the attributes and skills.</td></tr>
+              <tr><td><code>weapons.json</code>, <code>weapon_keywords.json</code></td><td>Weapons and the keywords that modify them.</td></tr>
+              <tr><td><code>armour.json</code>, <code>armour_keywords.json</code></td><td>Armour and its keywords.</td></tr>
+              <tr><td><code>items.json</code>, <code>cyberware.json</code>, <code>narcotics.json</code>, <code>hacking_gear.json</code></td><td>The rest of the gear.</td></tr>
+            </tbody>
+          </table>
+          <pre><code>curl https://rules-api.whisperspace.com/rules-api/latest/meta.json
+# { "version": "0.2.0", "generatedAt": "…", "files": { "weapons.json": { "sha256": "…", "bytes": 5471 }, … } }</code></pre>
+        </section>
 
-        <article class="panel">
-          <h2>Active Clients</h2>
-          <ul>
-            <li><a href="https://builder.whisperspace.com/">Character Builder</a></li>
-            <li><a href="https://docs.whisperspace.com/">Rules Docs</a></li>
-            <li><a href="https://obr.whisperspace.com/manifest.json">Owlbear Rodeo extension manifest</a> (sheets, GM tools and rules in one extension)</li>
-          </ul>
-        </article>
+        <section class="ws-panel ws-panel--glass" id="calc" data-aos="fade-up">
+          <h2>Calculations</h2>
+          <p>
+            The game's maths as endpoints, so your tool agrees with the official sheet: dice
+            notation, derived attributes, attacks and damage, status effects, point budgets and
+            sheet validation. Each one takes a JSON body by <code>POST</code> and needs no key;
+            any website may call them. Please keep to about 120 requests a minute.
+          </p>
+          <p>
+            Every endpoint and its request schema is listed in the
+            <a href="https://rules-api.whisperspace.com/rules-api/calc/schemas/index.json">schema index</a>;
+            endpoints are <code>https://rules-api.whisperspace.com/rules-api/calc/&lt;name&gt;</code>.
+          </p>
+          <pre><code>curl -X POST https://rules-api.whisperspace.com/rules-api/calc/skill-notation \
+  -H "Content-Type: application/json" \
+  -d '{ "netDice": 2, "modifier": 1, "label": "Shooting" }'
+# { "notation": "3d12kh1 # Shooting +1" }</code></pre>
+          <h3>In JavaScript</h3>
+          <p>
+            The same maths runs in the browser or Node as an ES module, with nothing to install:
+            no request per roll, and no rate limit.
+          </p>
+          <pre><code>import { buildWhisperspaceSkillNotation } from "https://rules-api.whisperspace.com/rules-api/latest/core/index.js";
 
-        <article class="panel">
-          <h2>Contract Boundary</h2>
-          <ul>
-            <li><code>CharacterRecordV1</code> is canonical in <code>sdk/schema/character-record.v1.json</code></li>
-            <li>Shared transport belongs in <code>@whisperspace/sdk/platform-client</code></li>
-            <li>Browser character auth is cookie + CSRF based; where the cookie can't reach (third-party iframes such as Owlbear Rodeo's), the session link (<code>/auth/link/*</code>) gives a session sent as the <code>X-WS-Session</code> header (platform client option <code>sessionToken</code>)</li>
-            <li>Consumers should prefer shared client flows over repo-local fetch helpers</li>
-          </ul>
-        </article>
+buildWhisperspaceSkillNotation({ netDice: 2, modifier: 1, label: "Shooting" });
+// "3d12kh1 # Shooting +1"</code></pre>
+        </section>
 
-        <article class="panel">
-          <h2>Root Workflow</h2>
+        <section class="ws-panel ws-panel--glass" id="schemas" data-aos="fade-up">
+          <h2>Schemas</h2>
+          <p>JSON Schemas for the records the builder saves, for importing, exporting or validating characters and NPCs.</p>
           <ul>
-            <li><code>npm run codex:audit:status</code></li>
-            <li><code>npm run compat:check</code></li>
-            <li><code>npm run sdk:readiness</code></li>
-            <li><code>npm run platform:readiness</code></li>
-            <li><code>npm run observability:check</code></li>
-            <li><code>npm run ecosystem:release</code></li>
+            <li><a href="https://rules-api.whisperspace.com/character-api/schema.json">Character record</a>: a player character as the builder and the Owlbear sheet store it.</li>
+            <li><a href="https://rules-api.whisperspace.com/character-api/npc-schema.json">NPC record</a>: a bestiary stat block.</li>
           </ul>
-        </article>
-      </section>
+          <p>Fetch these from a server or build step: the character API answers browsers only on Whisperspace's own sites.</p>
+        </section>
 
-      <section class="callout">
-        Source of truth for ecosystem status and workflow lives in
-        <code>/hdd/sites/whisperspace/PROJECT-OVERVIEW.md</code>,
-        <code>/hdd/sites/whisperspace/PROJECT-SECURITY.md</code>, and the repo READMEs under the
-        same workspace root.
-      </section>
+        <section class="ws-panel ws-panel--glass" id="integrations" data-aos="fade-up">
+          <h2>Integrations</h2>
+          <p>
+            An app that works with a player's own content (a Discord bot, a campaign tool) uses an
+            <strong>integration token</strong>. The player creates one in the
+            <a href="https://builder.whisperspace.com/settings">character builder</a> under
+            Settings → Connections, names it after your app and pastes it in. It is shown once and
+            can be revoked there at any time, which takes effect immediately.
+          </p>
+          <p>
+            Send it from your server (never from a web page) as
+            <code>Authorization: Bearer wsi_…</code>. The base address is
+            <code>https://rules-api.whisperspace.com/character-api/integrations</code>.
+          </p>
+          <table class="endpoints">
+            <thead><tr><th>Request</th><th>Does</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET /me</code></td><td>The token's name and what it may do.</td></tr>
+              <tr><td><code>GET /lists</code></td><td>The player's NPC lists.</td></tr>
+              <tr><td><code>GET /npcs</code>, <code>GET /npcs?list=&lt;id&gt;</code></td><td>The player's NPCs, or one list's, with links to them in the builder.</td></tr>
+              <tr><td><code>POST /npcs/drafts</code></td><td>Starts a new private NPC for the player to finish: <code>{ "name": "…", "source": "…", "listId": "…" }</code> (only <code>name</code> is required).</td></tr>
+              <tr><td><code>POST /npcs/&lt;id&gt;/portrait</code></td><td>Gives one of the player's NPCs a portrait if it has none: <code>{ "portrait": "&lt;base64 image&gt;" }</code>.</td></tr>
+            </tbody>
+          </table>
+          <pre><code>curl https://rules-api.whisperspace.com/character-api/integrations/npcs \
+  -H "Authorization: Bearer wsi_…"</code></pre>
+        </section>
+
+        <section class="ws-panel ws-panel--glass" id="owlbear" data-aos="fade-up">
+          <h2>Owlbear Rodeo</h2>
+          <p>
+            Whisperspace's character sheets, GM tools and rules run in Owlbear Rodeo as one
+            extension. To add it to a room, add this manifest address with Owlbear's
+            <em>Add Custom Extension</em>:
+          </p>
+          <pre><code>https://obr.whisperspace.com/manifest.json</code></pre>
+          <p>
+            Players bring in characters from the builder, and GMs spawn NPCs from the bestiary.
+            <a href="https://builder.whisperspace.com/owlbear">How to play in Owlbear</a>.
+          </p>
+        </section>
+      </div>
+
+      <p class="callout" data-aos="fade-up">
+        Building something with Whisperspace, or need something these don't cover?
+        <a href="https://whisperspace.com/#contact">Get in touch</a>.
+      </p>
     </main>
+
+    <ws-footer></ws-footer>
+
+    <script>
+      // The header's section links: the one followed is lit (the panels sit side by side, so
+      // "the section in view" would be ambiguous). Jumping to a section ends its fade-up first, so
+      // one still waiting to appear doesn't land short.
+      (function () {
+        var nav = document.querySelector("[data-section-nav]");
+        if (!nav) return;
+        var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+        var light = function (hash) {
+          links.forEach(function (a) {
+            if (a.getAttribute("href") === hash) a.setAttribute("aria-current", "true");
+            else a.removeAttribute("aria-current");
+          });
+        };
+        links.forEach(function (a) {
+          a.addEventListener("click", function () {
+            var el = document.getElementById(a.getAttribute("href").slice(1));
+            if (el && !el.hasAttribute("data-ws-in")) {
+              el.style.transition = "none";
+              el.setAttribute("data-ws-in", "");
+              void el.offsetHeight;
+              el.style.transition = "";
+            }
+            light(a.getAttribute("href"));
+          });
+        });
+        light(location.hash);
+      })();
+    </script>
   </body>
 </html>
