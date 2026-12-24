@@ -6,7 +6,7 @@ Developer documentation workspace for `https://developer.whisperspace.com`.
 
 This repo now serves as the lightweight integration-reference surface for the Whisperspace ecosystem.
 
-It is not a full docs toolchain yet. The published artifact is still [dist/index.html](/hdd/sites/whisperspace/developer/dist/index.html), maintained directly, but the content should now reflect the real workspace contracts and workflow rather than placeholder text.
+It is not a full docs toolchain yet. The published artifact is still [dist/index.html](/hdd/sites/whisperspace/developer/dist/index.html), maintained directly, and it should reflect the real workspace contracts and workflow.
 
 ## Canonical Sources
 
@@ -26,6 +26,7 @@ It is not a full docs toolchain yet. The published artifact is still [dist/index
 - Character schema endpoint: `https://rules-api.whisperspace.com/character-api/schema.json`
 - Builder app: `https://builder.whisperspace.com`
 - OBR extension manifest (sheets, GM tools and rules in one extension): `https://obr.whisperspace.com/manifest.json` (the old GM manifest at gm.whisperspace.com only serves a "moved" notice)
+- Foundry system manifest: `https://foundry.whisperspace.com/system.json`
 
 ## Shared Contract Notes
 
@@ -57,11 +58,12 @@ npm run ecosystem:release
   - public rules reader
   - consumes rules metadata and rules JSON through the shared platform client with local cache orchestration
 - `obr/sheet`
-  - player-facing Owlbear runtime
-  - consumes shared platform client plus OBR-specific runtime metadata flows
-- `obr/gm`
-  - GM Owlbear runtime
-  - consumes shared platform client for canonical ownership and OBR-instance workflows
+  - the Owlbear Rodeo extension: character sheets, GM tools and rules in one
+  - the GM extension that used to be `obr/gm` is part of it
+- `foundry`
+  - the Foundry VTT system (install link: `https://foundry.whisperspace.com/system.json`)
+- `core`, `sheet-ui`
+  - shared by both virtual tabletops: rules and combat logic, and the sheet and GM panels; neither imports a VTT's own SDK
 
 ## Update Discipline
 
